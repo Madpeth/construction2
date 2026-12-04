@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!--
+  TWO VERSIONS IN ONE FILE
+  Line below: <html data-stage="launch">  = for a NEW firm with no projects yet (use this now)
+  Change it to data-stage="growth"        = PLAN B, once you have finished projects, photos and reviews
+  Nothing else needs to change. Before switching, fill in the growth items marked "PLAN B" below.
+-->
+<html lang="en" data-stage="launch">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ldLwMCBBcE44z9CGJCtOHzTCxX8UyHPl8B2wrkl7PNc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Firm Name – Developers &amp; Builders</title>
+<meta name="description" content="Homes and commercial spaces developed and built by us, from the first brick to the final handover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0b1620; --moss:#16302c; --moss2:#1f4039; --stone:#e6e3dd; --stone2:#d6d2ca; --brass:#c19a52; --mist:#9fb0ad; --white:#fff; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  html[data-stage="launch"] .g { display:none !important; }
+  html[data-stage="growth"] .l { display:none !important; }
+  i { font-style:normal; }
+  body { background:var(--stone); color:var(--ink); font:400 1.05rem/1.65 "Hanken Grotesk",system-ui,sans-serif; }
+  a { color:inherit; }
+  a:focus-visible { outline:3px solid var(--brass); outline-offset:3px; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 1.6rem; }
+  h1,h2,h3 { font-family:Archivo,sans-serif; font-stretch:125%; font-weight:800; line-height:1.02; letter-spacing:-0.02em; }
+
+  header { position:fixed; inset:0 0 auto; z-index:20; background:rgba(11,22,32,.82); backdrop-filter:blur(12px); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:72px; }
+  .logo { font:800 1.15rem Archivo,sans-serif; font-stretch:125%; text-decoration:none; color:var(--white); letter-spacing:.02em; }
+  .logo b { color:var(--brass); }
+  nav { display:flex; align-items:center; gap:2rem; }
+  nav a { color:#c9d3d1; text-decoration:none; font-weight:500; font-size:.95rem; }
+  nav a:hover { color:var(--white); }
+  nav .pill { background:var(--brass); color:var(--ink); padding:.6rem 1.3rem; border-radius:999px; font-weight:600; }
+  nav .pill:hover { background:var(--white); color:var(--ink); }
+  @media (max-width:760px){ nav a:not(.pill){ display:none; } }
+
+  .hero { min-height:100vh; background:radial-gradient(1200px 600px at var(--gx,80%) 20%, var(--moss2), transparent 60%), var(--ink); color:var(--white); display:flex; align-items:center; padding:7rem 0 4rem; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
+  .hero h1 { font-size:clamp(2.8rem,7vw,5.6rem); }
+  .hero p { margin-top:1.5rem; max-width:30rem; font-size:1.2rem; color:#b9c6c4; }
+  .row { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2.2rem; }
+  .btn { display:inline-block; padding:1rem 1.8rem; border-radius:999px; font-weight:600; text-decoration:none; background:var(--brass); color:var(--ink); border:1.5px solid var(--brass); transition:background .2s,color .2s; }
+  .btn:hover { background:var(--white); border-color:var(--white); }
+  .btn.o { background:transparent; color:var(--white); border-color:#4b5d63; }
+  .btn.o:hover { border-color:var(--white); background:transparent; }
+  .plan { width:100%; max-width:480px; justify-self:center; }
+  .plan path, .plan line { fill:none; stroke:var(--brass); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards; animation-delay:calc(var(--i)*.18s + .2s); }
+  .plan .fade { stroke:var(--mist); stroke-width:1; opacity:.7; }
+  .plan text { fill:var(--mist); font:500 11px "Hanken Grotesk",sans-serif; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @media (max-width:860px){ .hero .wrap{ grid-template-columns:1fr; } .plan{ max-width:340px; } }
+
+  section { padding:6rem 0; }
+  h2 { font-size:clamp(2rem,4.6vw,3.4rem); max-width:16em; }
+  .lead { margin-top:1rem; color:#4d5b5a; max-width:34rem; }
+
+  .list { margin-top:3rem; border-top:1px solid var(--ink); }
+  .item { display:grid; grid-template-columns:1fr 1fr; gap:1rem 3rem; padding:2rem .5rem; border-bottom:1px solid var(--ink); transition:background .25s,color .25s,padding .25s; }
+  .item:hover { background:var(--moss); color:var(--white); padding-left:1.5rem; padding-right:1.5rem; }
+  .item h3 { font-size:clamp(1.5rem,3vw,2.3rem); }
+  .item p { color:inherit; opacity:.75; align-self:center; }
+  @media (max-width:760px){ .item{ grid-template-columns:1fr; } }
+
+  .dark { background:var(--ink); color:var(--white); }
+  .dark .lead { color:#9fb0ad; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:3rem; }
+  .card { position:relative; background:linear-gradient(160deg,var(--moss2),var(--moss)); border-radius:18px; overflow:hidden; min-height:360px; display:flex; align-items:flex-end; }
+  .card.wide { grid-column:span 2; }
+  .card svg { position:absolute; inset:0; width:100%; height:100%; }
+  .card svg * { fill:none; stroke:var(--brass); stroke-width:1.4; opacity:.9; }
+  .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .card div { position:relative; padding:1.4rem; width:100%; background:linear-gradient(transparent,rgba(11,22,32,.85)); }
+  .card h3 { font-size:1.35rem; font-stretch:112%; }
+  .card span { color:var(--mist); font-size:.95rem; }
+  @media (max-width:860px){ .grid{ grid-template-columns:1fr; } .card.wide{ grid-column:auto; } }
+
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; margin-top:3.5rem; position:relative; list-style:none; padding:0; }
+  .steps::before { content:""; position:absolute; top:11px; left:12px; right:calc((100% - 6rem)/4 - 12px); border-top:2px dashed var(--stone2); }
+  .steps li { position:relative; padding-top:2.6rem; }
+  .steps li::before { content:""; position:absolute; top:0; left:0; width:24px; height:24px; border-radius:50%; background:var(--brass); box-shadow:0 0 0 6px var(--stone); z-index:1; }
+  .steps h3 { font-size:1.4rem; font-stretch:112%; margin-bottom:.4rem; }
+  .steps p { color:#4d5b5a; }
+  @media (max-width:860px){
+    .steps{ grid-template-columns:1fr; gap:2.2rem; }
+    .steps::before,.steps::after{ display:none; }
+    .steps li{ padding:0 0 0 3.2rem; }
+    .steps li:not(:last-child)::after{ content:""; position:absolute; left:11px; top:24px; bottom:-2.2rem; border-left:2px solid var(--brass); }
+    .js .steps li:not(:last-child)::after{ transform:scaleY(0); transform-origin:top; }
+    .js .steps.in li:not(:last-child)::after{ transform:scaleY(1); transition:transform .5s ease calc(var(--n)*.5s + .5s); }
+  }
+
+  .quote { background:var(--moss); color:var(--white); }
+  .quote blockquote { font:700 clamp(1.6rem,3.6vw,2.7rem)/1.2 Archivo,sans-serif; font-stretch:112%; letter-spacing:-.01em; max-width:22em; }
+  .quote cite { display:block; margin-top:1.5rem; font-style:normal; color:var(--brass); font-weight:500; }
+
+  .cta { text-align:center; padding:7rem 0; }
+  .cta h2 { margin:0 auto; }
+  .cta .lead { margin:1.2rem auto 0; }
+  .cta .row { justify-content:center; }
+  .cta .btn { background:var(--ink); color:var(--white); border-color:var(--ink); }
+  .cta .btn:hover { background:var(--brass); border-color:var(--brass); color:var(--ink); }
+  .cta .btn.o { background:transparent; color:var(--ink); border-color:var(--ink); }
+  .cta .btn.o:hover { background:var(--ink); color:var(--white); }
+
+  footer { background:var(--ink); color:#8b9c99; padding:2.2rem 0; font-size:.95rem; }
+
+  .bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;z-index:30}
+  header{transition:transform .4s ease} header.hide{transform:translateY(-100%)}
+  .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.04em 0 .1em;margin-bottom:-.1em}
+  .w span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k)*.09s + .1s)}
+  @keyframes rise{to{transform:none}}
+  .hero p,.hero .row{opacity:0;animation:up .9s .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero .row{animation-delay:1.1s}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .plan{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .3s ease-out}
+  .plan .cr{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fadein 1s 2.4s forwards}
+  @keyframes fadein{to{opacity:1}}
+  .plan .arm{transform-origin:380px 14px;animation:slew 7s ease-in-out infinite}
+  .plan .hook{transform-origin:430px 14px;animation:swing 3s ease-in-out infinite}
+  @keyframes slew{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  .plan .win{fill:var(--brass);stroke:none;opacity:0;animation:lit 6s ease-in-out infinite;animation-delay:var(--w)}
+  @keyframes lit{0%,100%{opacity:0}35%,65%{opacity:.5}}
+  .btn{position:relative;overflow:hidden}
+  .btn:not(.o)::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s 2s infinite}
+  @keyframes shine{to{left:150%}}
+  nav .pill{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,154,82,.55)}70%,100%{box-shadow:0 0 0 14px rgba(193,154,82,0)}}
+  .marq{background:var(--brass);color:var(--ink);overflow:hidden;white-space:nowrap;padding:1.1rem 0}
+  .marq div{display:inline-block;font:800 1.5rem Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;animation:marq 28s linear infinite}
+  .marq:hover div{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .stats{background:var(--moss);color:var(--white);padding:4rem 0}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+  .stats b{display:block;font:800 clamp(2.4rem,6vw,4.2rem) Archivo,sans-serif;font-stretch:125%;color:var(--brass);line-height:1}
+  .stats.l b{font-size:clamp(1.4rem,3vw,2.3rem)}
+  .stats span{color:var(--mist)}
+  @media (max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}}
+  .item h3{transition:transform .35s ease} .item:hover h3{transform:translateX(12px)}
+  .js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .item.rv{transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),background .25s,color .25s,padding .25s}
+  .js .card.rv{transition:opacity .9s ease var(--d,0s),transform .6s cubic-bezier(.2,.8,.2,1)}
+  .js .card svg path{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .card.in svg path{animation:draw 2.4s .3s ease forwards}
+  .card svg{transition:transform .9s ease} .card:hover svg{transform:scale(1.08)}
+  .js .card.in:hover{transform:translateY(-8px)}
+  .steps::after{content:"";position:absolute;top:11px;left:12px;right:calc((100% - 6rem)/4 - 12px);border-top:2px solid var(--brass)}
+  .js .steps::after{transform:scaleX(0);transform-origin:left}
+  .js .steps.in::after{transform:scaleX(1);transition:transform 1.6s ease .2s}
+  .js .steps li::before{transform:scale(0)}
+  .js .steps.in li::before{transform:scale(1);transition:transform .6s cubic-bezier(.3,1.7,.5,1) calc(var(--n)*.4s + .2s)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}.hero p,.hero .row,.plan .cr{opacity:1}.plan path,.plan line{stroke-dashoffset:0}.w span{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"></div>
+<header><div class="wrap">
+  <a class="logo" href="#">YOUR<b>FIRM</b></a>
+  <nav>
+    <a href="#services">What we build</a>
+    <a href="#projects">Projects</a>
+    <a href="#verify">Verify us</a>
+    <a href="#process">How it works</a>
+    <a class="pill" href="tel:+910000000000">Call us</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Built to last. Designed to be lived in.</h1>
+    <p><i class="l">Homes and commercial spaces developed and built by us, from the first brick to the final handover.</i><i class="g">Residential and commercial projects developed and built by us, with transparent pricing, defined timelines and workmanship you can inspect.</i></p>
+    <div class="row">
+      <a class="btn" href="#contact">Enquire about our projects</a>
+      <a class="btn o" href="#projects"><i class="l">Our projects</i><i class="g">View projects</i></a>
+    </div>
+  </div>
+  <svg class="plan" viewBox="0 0 480 520" role="img" aria-label="Architectural drawing of a building">
+    <path pathLength="1" style="--i:0" d="M10 470H470"/>
+    <path pathLength="1" style="--i:1" d="M60 470V230H340V470"/>
+    <path pathLength="1" style="--i:2" d="M110 230V130H350V230"/>
+    <path pathLength="1" style="--i:3" d="M92 130H368"/>
+    <path pathLength="1" style="--i:4" d="M340 470V60H420V470"/>
+    <path pathLength="1" style="--i:5" d="M60 330H340M60 400H340M110 180H340"/>
+    <path pathLength="1" style="--i:6" d="M150 130V230M200 130V230M250 130V230M300 130V230"/>
+    <path pathLength="1" style="--i:7" d="M120 230V470M180 230V470M240 230V470M290 230V470" class="fade"/>
+    <path pathLength="1" style="--i:8" d="M446 470V60M438 470H454M438 60H454" class="fade"/>
+    <text x="400" y="500" text-anchor="middle">G.L.</text>
+    <path class="cr" d="M376 60L384 48L376 36L384 24L376 14M376 60V14M384 60V14"/>
+    <g class="arm">
+      <path class="cr" d="M312 14H452M380 3L312 14M380 3L452 14"/>
+      <g class="hook"><path class="cr" d="M430 14V46M424 46H436L433 54H427Z"/></g>
+    </g>
+    <rect class="win" style="--w:3s" x="128" y="246" width="44" height="60"/>
+    <rect class="win" style="--w:4.5s" x="188" y="246" width="44" height="60"/>
+    <rect class="win" style="--w:6s" x="248" y="246" width="34" height="60"/>
+    <rect class="win" style="--w:5s" x="128" y="342" width="44" height="46"/>
+    <rect class="win" style="--w:3.8s" x="188" y="342" width="44" height="46"/>
+    <rect class="win" style="--w:6.8s" x="158" y="140" width="34" height="34"/>
+    <text x="458" y="270" transform="rotate(90 458 270)" text-anchor="middle">18.4 m</text>
+  </svg>
+</div></div>
+
+
+
+<!-- PLAN B: replace with your REAL numbers (data-count is the number, data-suffix is added after it) -->
+<div class="stats g"><div class="wrap">
+  <div><b data-count="2" data-suffix="+">2+</b><span>Years in business</span></div>
+  <div><b data-count="10" data-suffix="+">10+</b><span>Projects completed</span></div>
+  <div><b data-count="25000" data-suffix="+">25,000+</b><span>Sq ft built</span></div>
+  <div><b data-count="50" data-suffix="+">50+</b><span>Homes delivered</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>What we build.</h2>
+  <div class="list">
+    <div class="item"><h3>Residential homes</h3><p>Independent houses and villas built from the ground up by our own team.</p></div>
+    <div class="item"><h3>Commercial spaces</h3><p>Shops and offices designed for visibility, easy access and long-term value.</p></div>
+    <div class="item"><h3>Design and planning</h3><p>Layouts planned by an architect for natural light, ventilation and usable space.</p></div>
+    <div class="item"><h3>Complete interiors</h3><p>Flooring, bathrooms, electrical and plumbing finished, so you can move in without extra work.</p></div>
+  </div>
+</div></section>
+
+<!-- LAUNCH only: turns "new" into a reason to choose you -->
+<section id="projects" class="dark"><div class="wrap">
+  <h2><i class="l">Our projects.</i><i class="g">Recent work.</i></h2>
+  <p class="lead"><i class="l">We are launching our first projects. The drawings below illustrate the types of buildings we are developing.</i><i class="g">PLAN B: replace these drawings with photographs of your completed projects (add an img tag inside each card) and update the names and details.</i></p>
+  <div class="grid">
+    <article class="card wide">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><path d="M90 300H520M130 300V170H400V300M170 170V110H360V170M110 170H420M200 300V220H260V300M300 210H360V260H300Z"/></svg>
+      <div><h3><i class="l">Independent houses</i><i class="g">Project name</i></h3><span><i class="l">Villas and residences developed by us</i><i class="g">Residential, 3 floors, 2,400 sq ft, 2026</i></span></div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice"><path d="M90 320V60H210V320M90 320H210M90 110H210M90 160H210M90 210H210M90 260H210M60 320H240"/></svg>
+      <div><h3><i class="l">Commercial building</i><i class="g">Project name</i></h3><span><i class="l">Shops and offices</i><i class="g">Commercial, 2026</i></span></div>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice"><path d="M30 300H270M50 300V190L110 150V190L170 150V190L230 150V300M80 300V240H130V300"/></svg>
+      <div><h3><i class="l">Mixed use</i><i class="g">Project name</i></h3><span><i class="l">Shops below, homes above</i><i class="g">Mixed use, 2026</i></span></div>
+    </article>
+    <article class="card wide">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><path d="M60 300H540M100 300V150H300V300M300 300V200H500V300M80 150H320M280 200H520M140 300V230H200V300M340 300V240H400V300"/></svg>
+      <div><h3><i class="l">Residential cluster</i><i class="g">Project name</i></h3><span><i class="l">A group of homes on one plot</i><i class="g">Residential cluster, 2026</i></span></div>
+    </article>
+  </div>
+</div></section>
+<section id="verify" class="dark" style="background:var(--moss)"><div class="wrap">
+  <h2>Check everything before you commit.</h2>
+  <p class="lead">You should not have to take our word for it. Here is what you can verify, and when.</p>
+  <div class="list" style="border-color:#4b5d63">
+    <div class="item" style="border-color:#4b5d63"><h3>Documents</h3><p>Land title, sanctioned plans and approvals are available for your lawyer to review before you book.</p></div>
+    <div class="item" style="border-color:#4b5d63"><h3>Registration</h3><p>[Registration / RERA number] · [GST number] · [Registered office address]</p></div>
+    <div class="item" style="border-color:#4b5d63"><h3>Specifications</h3><p>Materials, brands and finishes are listed in writing. Structure designed by [Engineer name], plans by [Architect name].</p></div>
+    <div class="item" style="border-color:#4b5d63"><h3>Payments</h3><p>Payments are linked to construction stages, with a receipt for every payment.</p></div>
+    <div class="item" style="border-color:#4b5d63"><h3>The site</h3><p>Visit during working hours at any time. Photos and progress updates are shared every week.</p></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>From first enquiry to your new home.</h2>
+  <ol class="steps">
+    <li><h3>Enquire</h3><p>Tell us what you are looking for and we will share the available options.</p></li>
+    <li><h3>Choose</h3><p>Pick the home or space that suits your needs and your budget.</p></li>
+    <li><h3>Book</h3><p>Complete the booking and the agreement with our team.</p></li>
+    <li><h3>Move in</h3><p>Take possession once construction is complete and inspected.</p></li>
+  </ol>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <!-- LAUNCH: a commitment instead of a review -->
+  <blockquote class="l">“We build every project the way we would want to live in it ourselves.”</blockquote>
+  <cite class="l">Your Firm Name</cite>
+  <!-- PLAN B: paste a real customer review -->
+  <blockquote class="g">“They handed over on the day they promised and the price never changed. Add a real customer review here.”</blockquote>
+  <cite class="g">Customer name, project</cite>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+  <h2>Interested in our projects? Speak with us.</h2>
+  <p class="lead">Tell us what you are looking for and we will share plans, pricing and availability.<br>Office: [full address] · [Mon–Sat, 10 am – 6 pm]</p>
+  <div class="row">
+    <a class="btn" href="tel:+910000000000">Call +91 00000 00000</a>
+    <a class="btn o" href="https://wa.me/910000000000" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn o" href="mailto:you@example.com">Email</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Your Firm Name · [Registration / RERA number] · [Registered office address]</div></footer>
+<script>
+(function(){
+  var d=document;
+  if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){d.documentElement.style.display='none'}}
+  var call=d.querySelector('nav .pill');
+  if(call)call.addEventListener('click',function(e){
+    if(matchMedia('(pointer: coarse)').matches)return;
+    var c=d.getElementById('contact');if(c){e.preventDefault();c.scrollIntoView({behavior:'smooth'})}});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  d.documentElement.classList.add('js');
+  var h=d.querySelector('.hero h1');
+  var ws=h.textContent.trim().split(' ');h.textContent='';
+  ws.forEach(function(w,k){var o=d.createElement('span'),i=d.createElement('span');o.className='w';i.style.setProperty('--k',k);i.textContent=w;o.appendChild(i);h.appendChild(o);if(k<ws.length-1)h.appendChild(d.createTextNode(' '))});
+  d.querySelectorAll('.card svg path').forEach(function(p){p.setAttribute('pathLength',1)});
+  d.querySelectorAll('.steps li').forEach(function(li,i){li.style.setProperty('--n',i)});
+  d.querySelectorAll('.stats b[data-count]').forEach(function(b){b.textContent='0'+(b.dataset.suffix||'')});
+  function count(el){var n=+el.dataset.count,s=el.dataset.suffix||'',t0=performance.now();
+    (function f(t){var p=Math.min((t-t0)/1800,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+s;if(p<1)requestAnimationFrame(f)})(t0)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;e.target.classList.add('in');
+    if(e.target.dataset.count)count(e.target);io.unobserve(e.target)})},{threshold:.2});
+  d.querySelectorAll('section h2,.lead,.item,.card,.steps li,blockquote,cite,.cta .row,.stats .wrap>div').forEach(function(el){
+    el.classList.add('rv');el.style.setProperty('--d',([].indexOf.call(el.parentNode.children,el)*.12)+'s');io.observe(el)});
+  d.querySelectorAll('.steps,.stats b').forEach(function(el){io.observe(el)});
+  var bar=d.querySelector('.bar'),hd=d.querySelector('header'),ly=0;
+  addEventListener('scroll',function(){var y=scrollY,m=d.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(y/m)+')';hd.classList.toggle('hide',y>ly&&y>300);ly=y},{passive:true});
+  var hero=d.querySelector('.hero');
+  hero.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    hero.style.setProperty('--mx',(x*-24)+'px');hero.style.setProperty('--my',(y*-16)+'px');hero.style.setProperty('--gx',(80+x*12)+'%')});
+})();
+</script>
+</body>
+</html>
