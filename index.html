@@ -8,10 +8,9 @@
 <html lang="en" data-stage="launch">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ldLwMCBBcE44z9CGJCtOHzTCxX8UyHPl8B2wrkl7PNc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Firm Name – Developers &amp; Builders</title>
+<title>Abhinfra – Developers &amp; Builders</title>
 <meta name="description" content="Homes and commercial spaces developed and built by us, from the first brick to the final handover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,13 +156,70 @@
   .js .steps li::before{transform:scale(0)}
   .js .steps.in li::before{transform:scale(1);transition:transform .6s cubic-bezier(.3,1.7,.5,1) calc(var(--n)*.4s + .2s)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}.hero p,.hero .row,.plan .cr{opacity:1}.plan path,.plan line{stroke-dashoffset:0}.w span{transform:none}}
+
+  /* ===== Visual polish (CSS only, added on top of everything above) ===== */
+  ::selection { background:var(--brass); color:var(--ink); }
+  h1,h2,h3 { text-wrap:balance; }
+  p,.lead { text-wrap:pretty; }
+  body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+
+  header { border-bottom:1px solid rgba(255,255,255,.07); }
+  .logo { transition:opacity .2s; } .logo:hover { opacity:.85; }
+  .bar { box-shadow:0 0 12px rgba(193,154,82,.7); }
+
+  .hero { position:relative; isolation:isolate; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1;
+    background-image:linear-gradient(rgba(159,176,173,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(159,176,173,.08) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 0%,transparent 75%);
+    mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 0%,transparent 75%); }
+  .hero h1 { text-shadow:0 2px 40px rgba(0,0,0,.35); }
+  .hero p { line-height:1.6; }
+
+  .btn { transition:background .2s,color .2s,transform .25s,box-shadow .25s; }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 14px 28px -12px rgba(0,0,0,.55); }
+  .btn:active { transform:translateY(-1px); }
+  .btn:focus-visible { outline:3px solid var(--white); outline-offset:3px; }
+  .cta .btn { padding:1.05rem 2rem; }
+
+  .item { padding-top:2.4rem; padding-bottom:2.4rem; }
+  .list { counter-reset:n; }
+  .item { counter-increment:n; }
+  .item h3::before { content:"0" counter(n); display:block; margin-bottom:.7rem; font:600 .8rem "Hanken Grotesk",sans-serif; letter-spacing:.22em; color:#8a6a2c; transition:color .25s; }
+  .item:hover h3::before, .dark .item h3::before { color:var(--brass); }
+  #verify .item:hover { background:var(--ink); }
+
+  .card { min-height:400px; box-shadow:0 24px 48px -24px rgba(0,0,0,.7); outline:1px solid rgba(193,154,82,.2); outline-offset:-1px; }
+  .card div { padding-top:3.2rem; background:linear-gradient(transparent,rgba(11,22,32,.93) 68%); }
+  .card h3::before { content:""; display:block; width:30px; height:2px; background:var(--brass); margin-bottom:.7rem; }
+  .card span { letter-spacing:.01em; }
+
+  .steps h3 { letter-spacing:-.01em; }
+
+  .quote .wrap { position:relative; }
+  .quote .wrap::before { content:"\201C"; position:absolute; top:-3.5rem; left:.8rem; font:800 14rem/1 Archivo,sans-serif; color:var(--brass); opacity:.16; pointer-events:none; }
+  .quote blockquote { position:relative; }
+
+  .cta { background:radial-gradient(800px 320px at 50% 0%,rgba(193,154,82,.2),transparent 70%); }
+  footer { border-top:1px solid rgba(255,255,255,.08); }
+
+  @media (min-width:761px){ .stats .wrap>div+div { border-left:1px solid rgba(255,255,255,.12); } }
+  @media (max-width:760px){
+    section { padding:4rem 0; }
+    .cta { padding:4.5rem 0; }
+    .hero { padding-top:6rem; }
+    .hero .row .btn, .cta .row .btn { width:100%; text-align:center; }
+    .card { min-height:320px; }
+    .quote .wrap::before { font-size:9rem; top:-2.5rem; }
+  }
+  @media (prefers-reduced-motion:reduce){ .btn:hover,.btn:active { transform:none; } *::before { transition:none!important; } }
 </style>
 </head>
 <body>
 
 <div class="bar"></div>
 <header><div class="wrap">
-  <a class="logo" href="#">YOUR<b>FIRM</b></a>
+  <a class="logo" href="#">Abhi<b>nfra</b></a>
   <nav>
     <a href="#services">What we build</a>
     <a href="#projects">Projects</a>
@@ -256,7 +312,7 @@
   <h2>Check everything before you commit.</h2>
   <p class="lead">You should not have to take our word for it. Here is what you can verify, and when.</p>
   <div class="list" style="border-color:#4b5d63">
-    <div class="item" style="border-color:#4b5d63"><h3>Documents</h3><p>Land title, sanctioned plans and approvals are available for your lawyer to review before you book.</p></div>
+    <div class="item" style="border-color:#4b5d63"><h3>Documents</h3><p>Land title, sanctioned plans and approvals are available to review before you book.</p></div>
     <div class="item" style="border-color:#4b5d63"><h3>Registration</h3><p>[Registration / RERA number] · [GST number] · [Registered office address]</p></div>
     <div class="item" style="border-color:#4b5d63"><h3>Specifications</h3><p>Materials, brands and finishes are listed in writing. Structure designed by [Engineer name], plans by [Architect name].</p></div>
     <div class="item" style="border-color:#4b5d63"><h3>Payments</h3><p>Payments are linked to construction stages, with a receipt for every payment.</p></div>
@@ -277,7 +333,7 @@
 <section class="quote"><div class="wrap">
   <!-- LAUNCH: a commitment instead of a review -->
   <blockquote class="l">“We build every project the way we would want to live in it ourselves.”</blockquote>
-  <cite class="l">Your Firm Name</cite>
+  <cite class="l">Abhinfra</cite>
   <!-- PLAN B: paste a real customer review -->
   <blockquote class="g">“They handed over on the day they promised and the price never changed. Add a real customer review here.”</blockquote>
   <cite class="g">Customer name, project</cite>
@@ -289,19 +345,18 @@
   <div class="row">
     <a class="btn" href="tel:+910000000000">Call +91 00000 00000</a>
     <a class="btn o" href="https://wa.me/910000000000" rel="noopener noreferrer">WhatsApp</a>
-    <a class="btn o" href="mailto:you@example.com">Email</a>
+    <a class="btn o" href="mailto:itzwinner28.com">Email</a>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Your Firm Name · [Registration / RERA number] · [Registered office address]</div></footer>
+<footer><div class="wrap">© 2026 Abhinfra · [Registration / RERA number] · [Registered office address]</div></footer>
 <script>
 (function(){
   var d=document;
-  if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){d.documentElement.style.display='none'}}
   var call=d.querySelector('nav .pill');
   if(call)call.addEventListener('click',function(e){
-    if(matchMedia('(pointer: coarse)').matches)return;
+    if(matchMedia('(pointer: coarse)').matches)return ;
     var c=d.getElementById('contact');if(c){e.preventDefault();c.scrollIntoView({behavior:'smooth'})}});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   d.documentElement.classList.add('js');
